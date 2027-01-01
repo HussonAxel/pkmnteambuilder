@@ -46,11 +46,17 @@ export function plain(cell) {
       return args[0] ?? "";
     });
   }
-  return s
+  s = s
     .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1")
     .replace(/<hr\s*\/?>/gi, " / ")
-    .replace(/<br\s*\/?>/gi, "; ")
-    .replace(/<[^>]+>/g, "")
+    .replace(/<br\s*\/?>/gi, "; ");
+  // Repeat until stable: a single pass can leave a reconstructed tag such as <script.
+  let previous;
+  do {
+    previous = s;
+    s = s.replace(/<[^>]*>/g, "");
+  } while (s !== previous);
+  return s
     .replace(/'''?/g, "")
     .replace(/\s+/g, " ")
     .replace(/\s*;\s*$/, "")

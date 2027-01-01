@@ -5,7 +5,12 @@ allowBuilds:
   esbuild: true
   sharp: true
 overrides:
-  vite@*: npm:@voidzero-dev/vite-plus-core@1.6.0
+  vite@*: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  sharp: ">=0.35.5"
+  cross-spawn: 7.1.2
+  ws: 8.23.4
+  minimatch: 11.0.31
+  js-yaml: 4.3.3
 catalog:
   zod: ^4.6.7
   typescript: ^6.0.3
